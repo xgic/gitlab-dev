@@ -2,6 +2,9 @@
 # All reports are temporary working artifacts only and must never be committed.
 .xgic/
 
+# tmp/ is scratch for a run. It must not be committed.
+tmp/
+
 # Python
 __pycache__/
 *.py[cod]
