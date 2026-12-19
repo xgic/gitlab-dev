@@ -23,8 +23,9 @@ document private bypass tokens or private inventory here.
 | Concern | Policy |
 |---------|--------|
 | **GitHub Release** | Required for every final semver line (`vX.Y.Z`). Tags alone are incomplete. |
-| **Automation** | On `v*` tags, [Publish GHCR](../.github/workflows/publish.yml) pushes multi-arch image tags **and** creates/updates the GitHub Release. |
-| **Prereleases** | Use `vX.Y.ZrcN` (or documented prerelease pattern) with `prerelease: true` when introducing that flow. |
+| **Release milestone** | Follow [work tracking](https://github.com/xgic/ai/blob/main/docs/work-tracking-and-checklists.md). |
+| **Automation** | On `v*` tags, [Publish GHCR](../.github/workflows/publish.yml) pushes multi-arch image tags and creates or updates the GitHub Release. `latest` moves only for a stable `vX.Y.Z` tag. A `main` build publishes the `main` tag. |
+| **Prereleases** | Use `vX.Y.ZrcN` (or the documented prerelease pattern) with `prerelease: true` when introducing that flow. A prerelease tag does not move `latest`. |
 | **Image** | `ghcr.io/xgic/xgic-gitlab` — package page linked from the README GHCR badge. |
 | **Template** | End-user Compose stack: [xgic/gitlab](https://github.com/xgic/gitlab) |
 

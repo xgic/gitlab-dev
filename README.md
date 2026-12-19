@@ -62,9 +62,20 @@ The published image is a **production orchestration runtime**:
 - Base: official `python:3.14.6-slim`
 - **No** VS Code server / Dev Container metadata in the final stage
 - **No** `FROM gitlab/gitlab-ee` (application services use official vendor images in Compose)
+- The GitLab EE pin is set in [xgic/gitlab](https://github.com/xgic/gitlab).
 
 Dev Container support may land as **contributor tooling** in this repository; it does **not** ship
 as the production image.
+
+## `xgic gitlab`
+
+`xgic gitlab backup` and `xgic gitlab restore` run on the host that already
+operates the Docker Compose project from
+[xgic/gitlab](https://github.com/xgic/gitlab). This image remains the
+orchestration companion. Those commands are not part of this image, and they
+are not part of the official GitLab EE image. The host reads the GitLab
+config directory and writes the backup directory that Compose mounts into
+GitLab EE.
 
 ---
 
@@ -106,8 +117,7 @@ docker pull ghcr.io/xgic/xgic-gitlab:latest
 **Current GitHub Release:** [v0.1.0](https://github.com/xgic/gitlab-dev/releases/tag/v0.1.0)  
 Package: [ghcr.io/xgic/xgic-gitlab](https://github.com/users/xgic/packages/container/package/xgic-gitlab)
 
-Every final semver line must have a **GitHub Release** (not only a tag or GHCR push). See
-[docs/repository-settings.md](docs/repository-settings.md) after the standards PR lands on `main`.
+Every final semver line must have a **GitHub Release** (not only a tag or GHCR push). The release milestone follows [docs/repository-settings.md](docs/repository-settings.md).
 
 ---
 
