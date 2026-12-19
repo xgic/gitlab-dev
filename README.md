@@ -62,7 +62,7 @@ The published image is a **production orchestration runtime**:
 - Base: official `python:3.14.6-slim`
 - **No** VS Code server / Dev Container metadata in the final stage
 - **No** `FROM gitlab/gitlab-ee` (application services use official vendor images in Compose)
-- The GitLab EE pin is set in [xgic/gitlab](https://github.com/xgic/gitlab). This repository does not copy that version.
+- The GitLab EE pin is set in [xgic/gitlab](https://github.com/xgic/gitlab).
 
 Dev Container support may land as **contributor tooling** in this repository; it does **not** ship
 as the production image.
